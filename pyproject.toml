@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astraea-ztf"
+version = "1.0.0"
+description = "Modular time-domain astrophysics pipeline for discovering uncataloged variable stars, eclipsing binaries, and extragalactic transients from ZTF and Gaia DR3."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+keywords = [
+    "astronomy",
+    "astrophysics",
+    "variable-stars",
+    "ztf",
+    "gaia",
+    "time-domain",
+    "light-curves",
+    "lomb-scargle",
+    "bls",
+    "aavso-vsx",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Astronomy",
+]
+dependencies = [
+    "astropy>=6.0",
+    "astroquery>=0.4.7",
+    "fastapi>=0.110",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pyarrow>=15.0",
+    "PyYAML>=6.0",
+    "requests>=2.31",
+    "scikit-learn>=1.4",
+    "scipy>=1.12",
+    "tqdm>=4.66",
+    "uvicorn>=0.29",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "api*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

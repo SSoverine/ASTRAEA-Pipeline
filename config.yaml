@@ -1,0 +1,113 @@
+# Configuration for ZTF Unknown Variable Star Discovery Pipeline
+
+cone_search:
+  ra_deg: 290.0
+  dec_deg: 35.0
+  radius_deg: 0.2
+  vsx_padding_deg: 0.05
+
+catalog:
+  gaia_vizier_id: "I/355/gaiadr3"
+  vsx_vizier_id: "B/vsx/vsx"
+  gmag_min: 14.0
+  gmag_max: 18.0
+  crossmatch_radius_arcsec: 5.0
+  vizier_timeout_sec: 120
+  vizier_servers:
+    - "vizier.cfa.harvard.edu"
+    - "vizier.cds.unistra.fr"
+    - "vizier.nao.ac.jp"
+
+ztf:
+  api_base_url: "https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves"
+  search_radius_deg: 0.00042
+  bad_catflags_mask: 32768
+  max_workers: 5
+  request_timeout_sec: 45
+  max_retries: 5
+  backoff_base_sec: 1.5
+  backoff_max_sec: 25.0
+  min_request_interval_sec: 0.12
+  request_jitter_sec: 0.10
+
+performance:
+  preprocess_workers: 12
+  periodogram_workers: 16
+  plot_workers: 12
+
+preprocessing:
+  allowed_bands:
+    - "zr"
+    - "zg"
+  required_catflags: 0
+  min_zr_obs: 80
+  mad_sigma_threshold: 8.0
+
+variability:
+  primary_band: "zr"
+  secondary_band: "zg"
+  stetson_pair_max_dt_days: 0.5
+  chi2_threshold: 2.5
+  eta_threshold: 1.5
+  stetson_j_threshold: 0.5
+  noise_floor_sigma_threshold: 3.0
+  min_triggers_for_candidate: 1
+
+periodogram:
+  min_period_days: 0.05
+  max_period_days: 300.0
+  ls_samples_per_peak: 10
+  ls_fap_threshold: 0.001
+  bls_min_period_days: 0.25
+  bls_max_period_days: 30.0
+  bls_durations_days:
+    - 0.02
+    - 0.04
+    - 0.08
+    - 0.15
+  bls_n_frequencies: 20000
+  bls_snr_threshold: 6.0
+  alias_periods_days:
+    - 1.0
+    - 0.99726957
+    - 1.03505
+    - 0.96724
+    - 0.5
+    - 0.49863478
+    - 0.33333333
+    - 0.25
+    - 0.20
+    - 29.53059
+  alias_tolerance_frac: 0.015
+
+vetting:
+  crossmatch_radius_arcsec: 5.0
+  max_plots: 100
+  phase_bins: 25
+  secondary_catalogs:
+    gaia_vari:
+      vizier_id: "I/358/vclassre"
+      ra_col: "RA_ICRS"
+      dec_col: "DE_ICRS"
+      label_col: "Class"
+    chen_ztf:
+      vizier_id: "J/ApJS/249/18/table2"
+      ra_col: "RAJ2000"
+      dec_col: "DEJ2000"
+      label_col: "Type"
+    asassn:
+      vizier_id: "II/366/catv2021"
+      ra_col: "RAJ2000"
+      dec_col: "DEJ2000"
+      label_col: "Type"
+
+paths:
+  raw_ztf_dir: "data/raw/ztf"
+  catalog_dir: "data/raw/catalog"
+  processed_parquet: "data/processed/ztf_unknown_stars.parquet"
+  metadata_csv: "data/processed/ztf_unknown_stars_metadata.csv"
+  variability_csv: "data/processed/variability_features.csv"
+  candidates_csv: "data/processed/variable_candidates.csv"
+  periodogram_csv: "data/processed/periodogram_results.csv"
+  vetted_csv: "data/processed/vetted_candidates.csv"
+  vetting_plots_dir: "data/processed/vetting_plots"

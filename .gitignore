@@ -1,0 +1,38 @@
+# Python environments & bytecode
+env/
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Node / Electron desktop app build & dependencies
+desktop/node_modules/
+desktop/dist/
+desktop/*.log
+
+# Large astronomy datasets & cached light curves
+data/raw/
+data/processed/
+
+# Generated scan reports, logs, plots, cutouts & VSX exports
+reports/*.log
+reports/*.html
+reports/*.csv
+reports/morning_report.md
+reports/figures/
+reports/vsx_submissions/
+
+# Environment & OS files
+.env
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp

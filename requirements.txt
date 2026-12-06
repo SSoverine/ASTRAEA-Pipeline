@@ -1,0 +1,15 @@
+astropy
+astroquery
+fastapi
+matplotlib
+numpy
+pandas
+pyarrow
+PyYAML
+requests
+scikit-learn
+scipy
+tqdm
+uvicorn
+
+tqdm
